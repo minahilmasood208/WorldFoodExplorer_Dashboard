@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Food Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>World Food Explorer</h1>
+    <p>Taste your way around the world. Live recipes from TheMealDB.</p>
+    <button class="go" id="surprise">Surprise me</button>
+    <button class="go" id="refresh">Refresh data</button>
+    <p id="status" role="status"></p>
+  </div>
+  <img id="spot" alt="" hidden>
+</header>
+<section class="stats" id="stats"></section>
+<section class="charts">
+  <div class="box"><h2>Top cuisines</h2><div><canvas id="c1"></canvas></div></div>
+  <div class="box"><h2>Categories</h2><div><canvas id="c2"></canvas></div></div>
+  <div class="box"><h2>Common ingredients</h2><div><canvas id="c3"></canvas></div></div>
+</section>
+<section class="filters">
+  <input id="q" type="search" placeholder="Search a dish" aria-label="Search a dish">
+  <select id="area" aria-label="Cuisine"></select>
+  <select id="cat" aria-label="Category"></select>
+  <input id="ing" type="search" placeholder="Ingredient, e.g. chicken" aria-label="Ingredient">
+  <select id="sort" aria-label="Sort"><option value="az">Name A to Z</option><option value="za">Name Z to A</option><option value="few">Fewest ingredients</option></select>
+  <button id="favs" aria-pressed="false">♥ Favourites only</button>
+  <button id="reset">Clear filters</button>
+</section>
+<p id="count"></p>
+<section class="grid" id="grid"></section>
+<button class="go" id="more">Show more dishes</button>
+</main>
+<dialog id="box"></dialog>
+<script src="script.js"></script>
+</body>
+</html>
